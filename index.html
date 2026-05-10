@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Tribute to Aai | Shanmukh</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cinzel:wght@400;700&family=Montserrat:ital,wght@0,300;1,300&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #7d5a5a;
+            --gold: #b89150;
+            --bg: #fffcf9;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg);
+            font-family: 'Montserrat', sans-serif;
+            color: var(--primary);
+            overflow-x: hidden;
+        }
+
+        /* 1. MAGICAL ENTRANCE OVERLAY */
+        #entrance-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: white;
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 2s ease-in-out, visibility 2s;
+        }
+
+        .loader-text {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3rem;
+            color: var(--gold);
+            opacity: 0;
+            animation: fadeInOut 2s forwards;
+        }
+
+        @keyframes fadeInOut {
+            0% { opacity: 0; transform: scale(0.9); }
+            50% { opacity: 1; transform: scale(1); }
+            100% { opacity: 0; transform: scale(1.1); }
+        }
+
+        /* 2. BACKGROUND DECORATION */
+        .floral-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url('https://www.transparenttextures.com/patterns/cream-pixels.png');
+            opacity: 0.4;
+            z-index: -1;
+        }
+
+        /* 3. HERO SECTION */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            perspective: 1000px;
+        }
+
+        .main-frame {
+            position: relative;
+            max-width: 600px;
+            width: 90%;
+            padding: 20px;
+            background: white;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.1);
+            border: 1px solid rgba(184, 145, 80, 0.2);
+            transform: translateY(50px);
+            opacity: 0;
+            transition: all 1.5s cubic-bezier(0.2, 1, 0.3, 1);
+        }
+
+        .main-frame.show {
+            transform: translateY(0) rotate(-1deg);
+            opacity: 1;
+        }
+
+        .main-frame img {
+            width: 100%;
+            display: block;
+            filter: sepia(10%) contrast(105%);
+        }
+
+        /* 4. TYPOGRAPHY */
+        .title {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(3.5rem, 10vw, 6rem);
+            color: var(--primary);
+            margin-top: 40px;
+            opacity: 0;
+            transform: scale(0.9);
+            transition: all 2s ease 0.5s;
+        }
+
+        .title.show {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .sub-heading {
+            font-family: 'Cinzel', serif;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            color: var(--gold);
+            margin-bottom: 10px;
+        }
+
+        /* 5. CONTENT SECTIONS */
+        .section-padding {
+            padding: 100px 20px;
+            text-align: center;
+        }
+
+        .quote-box {
+            max-width: 800px;
+            margin: 0 auto;
+            font-family: 'Cinzel', serif;
+            font-size: 1.8rem;
+            font-style: italic;
+            line-height: 1.6;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: 1s ease;
+        }
+
+        .quote-box.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .heart-divider {
+            font-size: 2rem;
+            color: var(--gold);
+            margin: 40px 0;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        /* 6. FOOTER */
+        footer {
+            padding: 150px 20px;
+            background: linear-gradient(to top, #fff3f3, var(--bg));
+            text-align: center;
+        }
+
+        .final-message {
+            font-family: 'Great Vibes', cursive;
+            font-size: 4rem;
+            color: var(--primary);
+        }
+
+        .signature {
+            font-family: 'Cinzel', serif;
+            font-weight: bold;
+            font-size: 1.1rem;
+            color: var(--gold);
+            margin-top: 20px;
+            letter-spacing: 3px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div id="entrance-overlay">
+        <div class="loader-text">For my dearest Aai...</div>
+    </div>
+
+    <div class="floral-bg"></div>
+
+    <section class="hero">
+        <p class="sub-heading">A Gift of Gratitude</p>
+        <div class="main-frame" id="heroFrame">
+            <img src="aai.jpeg" alt="Aai and Shanmukh">
+        </div>
+        <h1 class="title" id="heroTitle">Grateful for you</h1>
+    </section>
+
+    <div class="section-padding">
+        <div class="heart-divider">❦</div>
+        <div class="quote-box reveal">
+            "A mother is she who can take the place of all others but whose place no one else can take."
+            <div style="margin-top:20px; font-size: 1rem; letter-spacing: 3px; font-family: 'Montserrat';">— Cardinal Mermillod —</div>
+        </div>
+    </div>
+
+    <div class="section-padding" style="background: white;">
+        <div class="quote-box reveal">
+            <p style="font-family: 'Montserrat'; font-weight: 300; font-size: 1.2rem; font-style: normal;">
+                You are my first teacher, my best friend, and my greatest strength. 
+                Thank you for everything you do for me, today and every day.
+            </p>
+        </div>
+    </div>
+
+    <footer>
+        <div class="reveal">
+            <h2 class="final-message">Happy Mother's Day Aai</h2>
+            <p class="signature">With love, Shanmukh</p>
+        </div>
+    </footer>
+
+    <script>
+        // Handle the curtain entrance
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                const overlay = document.getElementById('entrance-overlay');
+                overlay.style.opacity = '0';
+                setTimeout(() => {
+                    overlay.style.visibility = 'hidden';
+                    // Trigger hero animations
+                    document.getElementById('heroFrame').classList.add('show');
+                    document.getElementById('heroTitle').classList.add('show');
+                }, 2000);
+            }, 2000);
+        });
+
+        // Scroll Reveal Logic
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 100;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+
+        window.addEventListener("scroll", reveal);
+    </script>
+</body>
+</html>
